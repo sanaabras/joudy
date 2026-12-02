@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Dr. Joudy 🎂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffe6eb 0%, #ffd1dc 50%, #f8bbd0 100%);
+      font-family: 'Cairo', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* الحاوية الرئيسية */
+    .stage {
+      width: 100%;
+      max-width: 500px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    /* ---------------- مرحلة الظرف ---------------- */
+    .envelope-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .hint-text {
+      color: #ad1457;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 25px;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 300px;
+      height: 200px;
+      background-color: #f06292;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 15px 35px rgba(173, 20, 87, 0.25);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-wrapper:hover {
+      transform: scale(1.03);
+    }
+
+    /* غطاء الظرف العلوي */
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 150px solid transparent;
+      border-right: 150px solid transparent;
+      border-top: 115px solid #ec407a;
+      transform-origin: top;
+      transition: transform 0.7s ease, z-index 0.7s;
+      z-index: 4;
+    }
+
+    /* جيوب الظرف الجانبية والسفلية */
+    .pocket {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 150px solid #f48fb1;
+      border-right: 150px solid #f48fb1;
+      border-bottom: 105px solid #f06292;
+      border-top: 95px solid transparent;
+      border-radius: 0 0 12px 12px;
+      z-index: 3;
+    }
+
+    /* ختم القلب */
+    .heart-seal {
+      position: absolute;
+      top: 85px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 36px;
+      z-index: 5;
+      transition: opacity 0.4s ease;
+      filter: drop-shadow(0 3px 5px rgba(0,0,0,0.2));
+    }
+
+    .envelope-wrapper.open .flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-wrapper.open .heart-seal {
+      opacity: 0;
+    }
+
+    /* ---------------- بطاقة الرسالة ---------------- */
+    .letter-card {
+      display: none;
+      background: rgba(255, 255, 255, 0.95);
+      border: 2px solid #f48fb1;
+      border-radius: 20px;
+      padding: 30px 24px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(216, 27, 96, 0.2);
+      animation: popUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      max-width: 440px;
+      width: 100%;
+    }
+
+    @keyframes popUp {
+      0% { opacity: 0; transform: scale(0.5) translateY(50px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .letter-card p {
+      color: #4a1525;
+      font-size: 1.15rem;
+      line-height: 1.9;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .english-wish {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.6rem;
+      color: #d81b60;
+      direction: ltr;
+      margin: 15px 0 25px;
+      text-shadow: 1px 1px 2px rgba(216, 27, 96, 0.15);
+    }
+
+    /* ---------------- الأزرار ---------------- */
+    .btn {
+      background: linear-gradient(45deg, #ec407a, #d81b60);
+      color: white;
+      border: none;
+      padding: 13px 28px;
+      font-size: 1.05rem;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(216, 27, 96, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(216, 27, 96, 0.4);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ---------------- مرحلة الكيك والشموع ---------------- */
+    .cake-section {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 35px 25px;
+      border-radius: 24px;
+      box-shadow: 0 20px 45px rgba(216, 27, 96, 0.2);
+      animation: popUp 0.8s ease forwards;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .cake-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.9rem;
+      color: #d81b60;
+      margin-bottom: 10px;
+      direction: ltr;
+    }
+
+    .cake-subtitle {
+      color: #880e4f;
+      font-weight: 700;
+      margin-bottom: 45px;
+      font-size: 1.05rem;
+    }
+
+    /* رسم الكيك بـ CSS */
+    .cake-container {
+      position: relative;
+      width: 240px;
+      height: 170px;
+      margin: 20px auto 30px;
+    }
+
+    .plate {
+      position: absolute;
+      bottom: 0;
+      left: -15px;
+      width: 270px;
+      height: 14px;
+      background: #f5f5f5;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    }
+
+    .layer-bottom {
+      position: absolute;
+      bottom: 14px;
+      left: 10px;
+      width: 220px;
+      height: 60px;
+      background: #f48fb1;
+      border-radius: 12px 12px 4px 4px;
+      box-shadow: inset 0 -8px 0 #ec407a;
+    }
+
+    .layer-top {
+      position: absolute;
+      bottom: 74px;
+      left: 30px;
+      width: 180px;
+      height: 50px;
+      background: #f8bbd0;
+      border-radius: 12px 12px 0 0;
+      box-shadow: inset 0 -6px 0 #f06292;
+    }
+
+    /* كريمة الكيك */
+    .icing {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 16px;
+      background: #fff;
+      border-radius: 12px 12px 8px 8px;
+    }
+
+    /* الشموع */
+    .candles {
+      position: absolute;
+      bottom: 124px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 28px;
+    }
+
+    .candle {
+      position: relative;
+      width: 12px;
+      height: 42px;
+      background: repeating-linear-gradient(
+        45deg,
+        #fff,
+        #fff 5px,
+        #ec407a 5px,
+        #ec407a 10px
+      );
+      border-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    /* لهب الشمعة */
+    .flame {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 20px;
+      background: radial-gradient(ellipse at bottom, #fff 10%, #ffeb3b 45%, #ff9800 85%, transparent 100%);
+      border-radius: 50% 50% 35% 35%;
+      box-shadow: 0 0 15px #ff9800, 0 0 25px #ffeb3b;
+      animation: flicker 0.15s infinite alternate;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      100% { transform: translateX(-50%) scale(1.08) rotate(2deg); }
+    }
+
+    .flame.out {
+      opacity: 0;
+      transform: translateX(-50%) scale(0);
+    }
+
+    /* دخان بعد الإطفاء */
+    .smoke {
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      background: rgba(150, 150, 150, 0.6);
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .smoke.rise {
+      animation: smokeUp 1.5s ease-out forwards;
+    }
+
+    @keyframes smokeUp {
+      0% { opacity: 0.8; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-30%, -40px) scale(2.5); }
+    }
+
+    .final-wish-msg {
+      display: none;
+      margin-top: 20px;
+      color: #ad1457;
+      font-size: 1.2rem;
+      font-weight: 900;
+      animation: popUp 0.6s ease forwards;
+    }
+
+    /* ---------------- القلوب الطائرة وقصاصات الاحتفال ---------------- */
+    .floating-item {
+      position: fixed;
+      bottom: -40px;
+      user-select: none;
+      pointer-events: none;
+      z-index: 5;
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(360deg) scale(1.3);
+        opacity: 0;
+      }
+    }
+
+    .confetti {
+      position: fixed;
+      top: -20px;
+      width: 10px;
+      height: 10px;
+      z-index: 20;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0.8; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stage">
+    <!-- 1. قسم الظرف -->
+    <div class="envelope-section" id="envelopeSection">
+      <div class="hint-text">اضغطي على الظرف لفتحه 💌</div>
+      <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+        <div class="flap"></div>
+        <div class="pocket"></div>
+        <div class="heart-seal">💖</div>
+      </div>
+    </div>
+
+    <!-- 2. قسم الرسالة -->
+    <div class="letter-card" id="letterCard">
+      <p>
+        كل سنة وأنتِ سالمة يا أحلى دكتورة بالعالم، يلي منورة حياتنا بلطفها وحنيتها 🌸✨<br><br>
+        وإن شاء الله السنة الجاية منشوفك محققة يلي بتتمنيه وجاية تزورينا بسوريا 🇸🇾❤️
+      </p>
+      <div class="english-wish">Happy Birthday Dr. Joudy 🩺🎂</div>
+      <button class="btn" onclick="showCake()">هل انتهيتِ من القراءة؟ 🎂</button>
+    </div>
+
+    <!-- 3. قسم قالب الكيك -->
+    <div class="cake-section" id="cakeSection">
+      <div class="cake-title">Happy Birthday Dr. Joudy!</div>
+      <div class="cake-subtitle" id="cakeSub">أغمضي عينيكِ وتمنّي أمنية جميلة ✨</div>
+
+      <div class="cake-container">
+        <div class="candles">
+          <div class="candle"><div class="flame" id="f1"></div><div class="smoke" id="s1"></div></div>
+          <div class="candle"><div class="flame" id="f2"></div><div class="smoke" id="s2"></div></div>
+          <div class="candle"><div class="flame" id="f3"></div><div class="smoke" id="s3"></div></div>
+        </div>
+        <div class="layer-top"><div class="icing"></div></div>
+        <div class="layer-bottom"><div class="icing"></div></div>
+        <div class="plate"></div>
+      </div>
+
+      <button class="btn" id="blowBtn" onclick="blowCandles()">تمنّي أمنية وانفخي الشمع 🌬️🕯️</button>
+      <div class="final-wish-msg" id="finalMsg">يا رب تتحقق كل أمانيكِ وتضلي دايماً بخير وسعادة 🎉💖</div>
+    </div>
+  </div>
+
+  <script>
+    let heartsInterval;
+    let audioCtx;
+    let isPlayingSong = false;
+
+    // فتح الظرف وإطلاق القلوب
+    function openEnvelope() {
+      const env = document.getElementById('envelope');
+      if (env.classList.contains('open')) return;
+      env.classList.add('open');
+
+      // إطلاق دفعة قلوب فورية ومستمرة
+      for (let i = 0; i < 20; i++) {
+        setTimeout(createHeart, i * 100);
+      }
+      heartsInterval = setInterval(createHeart, 350);
+
+      // إظهار الرسالة بعد حركة فتح الغطاء
+      setTimeout(() => {
+        document.getElementById('envelopeSection').style.display = 'none';
+        document.getElementById('letterCard').style.display = 'block';
+      }, 850);
+    }
+
+    // إنشاء القلوب الطائرة
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('floating-item');
+      const emojis = ['❤️', '💖', '💕', '💗', '💓', '🌸'];
+      heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      heart.style.left = Math.random() * 95 + 'vw';
+      heart.style.fontSize = (Math.random() * 18 + 18) + 'px';
+      const duration = Math.random() * 3 + 3;
+      heart.style.animationDuration = duration + 's';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, duration * 1000);
+    }
+
+    // الانتقال إلى الكيك وتشغيل الأغنية
+    function showCake() {
+      document.getElementById('letterCard').style.display = 'none';
+      document.getElementById('cakeSection').style.display = 'flex';
+      playHappyBirthdaySong();
+    }
+
+    // عزف لحن Happy Birthday To You باستخدام Web Audio API
+    function playHappyBirthdaySong() {
+      if (isPlayingSong) return;
+      isPlayingSong = true;
+
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      
+      // ترددات النوتات الموسيقية
+      const notes = {
+        C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23,
+        G4: 392.00, A4: 440.00, Bb4: 466.16, C5: 523.25
+      };
+
+      // اللحن الكامل لأغنية Happy Birthday
+      const melody = [
+        { note: notes.C4, dur: 0.3 }, { note: notes.C4, dur: 0.3 },
+        { note: notes.D4, dur: 0.6 }, { note: notes.C4, dur: 0.6 },
+        { note: notes.F4, dur: 0.6 }, { note: notes.E4, dur: 1.1 },
+
+        { note: notes.C4, dur: 0.3 }, { note: notes.C4, dur: 0.3 },
+        { note: notes.D4, dur: 0.6 }, { note: notes.C4, dur: 0.6 },
+        { note: notes.G4, dur: 0.6 }, { note: notes.F4, dur: 1.1 },
+
+        { note: notes.C4, dur: 0.3 }, { note: notes.C4, dur: 0.3 },
+        { note: notes.C5, dur: 0.6 }, { note: notes.A4, dur: 0.6 },
+        { note: notes.F4, dur: 0.6 }, { note: notes.E4, dur: 0.6 },
+        { note: notes.D4, dur: 1.1 },
+
+        { note: notes.Bb4, dur: 0.3 }, { note: notes.Bb4, dur: 0.3 },
+        { note: notes.A4, dur: 0.6 }, { note: notes.F4, dur: 0.6 },
+        { note: notes.G4, dur: 0.6 }, { note: notes.F4, dur: 1.3 }
+      ];
+
+      let currentTime = audioCtx.currentTime + 0.1;
+
+      melody.forEach(item => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        
+        osc.type = 'triangle'; // صوت ناعم يشبه البيانو / صندوق الموسيقى
+        osc.frequency.setValueAtTime(item.note, currentTime);
+
+        gain.gain.setValueAtTime(0.001, currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.25, currentTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, currentTime + item.dur - 0.02);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(currentTime);
+        osc.stop(currentTime + item.dur);
+
+        currentTime += item.dur;
+      });
+    }
+
+    // إطفاء الشموع وإطلاق الاحتفال
+    function blowCandles() {
+      // إطفاء اللهب وإظهار الدخان
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById('f' + i).classList.add('out');
+        document.getElementById('s' + i).classList.add('rise');
+      }
+
+      document.getElementById('blowBtn').style.display = 'none';
+      document.getElementById('cakeSub').innerText = 'هوووووف! انطفأت الشموع 🎉';
+      document.getElementById('finalMsg').style.display = 'block';
+
+      // إطلاق قصاصات الاحتفال الملونة
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const colors = ['#ec407a', '#ffeb3b', '#4caf50', '#29b6f6', '#ab47bc', '#ff7043'];
+      for (let i = 0; i < 80; i++) {
+        const conf = document.createElement('div');
+        conf.classList.add('confetti');
+        conf.style.left = Math.random() * 100 + 'vw';
+        conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        const duration = Math.random() * 2.5 + 2;
+        conf.style.animationDuration = duration + 's';
+        conf.style.animationDelay = (Math.random() * 0.5) + 's';
+        document.body.appendChild(conf);
+
+        setTimeout(() => conf.remove(), (duration + 0.6) * 1000);
+      }
+    }
+  </script>
+</body>
+</html>
